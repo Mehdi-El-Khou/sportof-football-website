@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="create-account-style.css">
+    <title>Creer un compte</title>
+</head>
+<style>
+    .error {
+        color: red;
+        font-size: 0.9em;
+    }
+</style>
+<body>
+    <header>
+        <a href="" class="logo" ><span>S</span>portof</a> 
+        <ul class="navbar">
+         <li><a href="#">Accueil</a></li>
+         <li><a href="#">A propos</a></li>
+         <li><a href="#">Menu</a></li>
+         <li><a href="#">Contact</a></li>
+        </ul>
+         </header>
+    <main>
+        <form id="signupForm">
+            <div>
+                <label for="username">Nom d'utilisateur :</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div>
+                <label for="email">Adresse e-mail :</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div>
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div>
+                <label for="confirmPassword">Confirmer le mot de passe :</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+            </div>
+            <div>
+                <label for="phoneNumber">Numero de telephone :</label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" required>
+            </div>
+            <div>
+                <label for="birthdate">Date de naissance :</label>
+                <input type="date" id="birthdate" name="birthdate" required>
+            </div>
+            <div>
+                <label for="gender">Genre :</label>
+                <select id="gender" name="gender" required>
+                    <option value="homme">Homme</option>
+                    <option value="femme">Femme</option>
+                    <option value="autre">Autre</option>
+                </select>
+            </div>
+            <button type="submit">Creer un compte</button>
+        </form>
+    </main>
+    <footer>
+        <p>Deja un utilisateur ? <a href="1.html">Connectez-vous ici</a></p>
+    </footer>
+
+    <script>
+
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const birthdate = document.getElementById('birthdate').value;
+            const gender = document.getElementById('gender').value;
+
+            if (password !== confirmPassword) {
+                alert('Les mots de passe ne correspondent pas');
+                return;
+            }
+
+            localStorage.setItem('username', username);
+            localStorage.setItem('email', email);
+            localStorage.setItem('password', password);
+            localStorage.setItem('phoneNumber', phoneNumber);
+            localStorage.setItem('birthdate', birthdate);
+            localStorage.setItem('gender', gender);
+
+            document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            let isValid = true;
+
+            // Vérification de l'e-mail
+            const emailError = document.getElementById('emailError');
+            if (!email.endsWith('@gmail.com')) {
+                emailError.textContent = "L'email doit contenir @gmail.com";
+                isValid = false;
+            } else {
+                emailError.textContent = '';
+            }
+
+            // Vérification du mot de passe
+            const passwordError = document.getElementById('passwordError');
+            if (password.length < 8) {
+                passwordError.textContent = "Le mot de passe doit contenir au moins 8 caractères";
+                isValid = false;
+            } else {
+                passwordError.textContent = '';
+            }
+
+            // Vérification de la confirmation du mot de passe
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            if (password !== confirmPassword) {
+                confirmPasswordError.textContent = "Les mots de passe ne correspondent pas";
+                isValid = false;
+            } else {
+                confirmPasswordError.textContent = '';
+            }
+
+            if (isValid) {
+                alert('Compte créé avec succès !');
+                window.location.href = '1.html';
+            }
+        });
+
+            alert('Compte cree avec succes !');
+            window.location.href = '1.html';
+        });
+    </script>
+</body>
+</html>
